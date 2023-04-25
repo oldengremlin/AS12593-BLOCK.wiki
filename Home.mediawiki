@@ -1,0 +1,4 @@
+== Як самостійно отримати список AS для AS-MAILRU, AS-VKONTAKTE, AS-YANDEX, AS-M100, YANDEX-MNT, KL-MNT, MNT-QRATOR-LIR, MNT-NETBRIDGE, VKONTAKTE-NET-MNT та MNT-M100? ==
+Наприклад так:
+ ( for ASSET in AS-MAILRU AS-VKONTAKTE AS-YANDEX AS-M100; do whois ${ASSET} | awk '$1~/^members:/ && $2~/^AS[0-9]+/ { print $2 }'; done
+ for MNTBY in YANDEX-MNT KL-MNT MNT-QRATOR-LIR MNT-NETBRIDGE VKONTAKTE-NET-MNT MNT-M100; do whois -h whois.ripe.net -i mnt-by ${MNTBY} -T aut-num | awk '$1~/^aut-num:/ { print $2 }'; done ) | awk '/^AS[0-9]+/'
